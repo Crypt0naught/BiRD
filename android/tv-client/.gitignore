@@ -1,0 +1,7 @@
+.tools/
+build/
+private/
+*.keystore
+*.jks
+test-results/*-private.*
+test-results/policy-classes/

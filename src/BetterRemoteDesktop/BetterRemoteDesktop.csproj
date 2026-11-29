@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>brd</AssemblyName>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="brd-endpoint" />
+    <PackageReference Include="Concentus" Version="2.2.2" />
+    <EmbeddedResource Include="Assets/Concentus.LICENSE.txt" LogicalName="BiRD.Concentus.LICENSE.txt" />
+    <Content Include="Assets/Concentus.LICENSE.txt" Link="Notices/Concentus.LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/AsyncSsh.LICENSE.txt" Link="Notices/AsyncSsh.LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../LICENSE" Link="Notices/LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../THIRD-PARTY-NOTICES.md" Link="Notices/THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../PATENTS-AND-CODECS.md" Link="Notices/PATENTS-AND-CODECS.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <AssemblyMetadata Include="BrdUpdateKey" Value="$(BrdUpdatePublicKey)" />
+    <AssemblyMetadata Include="BrdUpdateSequence" Value="$(BrdUpdateSequence)" />
+    <EmbeddedResource Include="Assets/BiRD.ico" LogicalName="BiRD.Icon" />
+    <EmbeddedResource Include="Assets/CodexBadgeDark.png" LogicalName="BiRD.CodexBadge.Dark" />
+    <EmbeddedResource Include="Assets/CodexBadgeLight.png" LogicalName="BiRD.CodexBadge.Light" />
+    <EmbeddedResource Include="Assets/AndroidBadge.NOTICE.txt" LogicalName="BiRD.AndroidBadge.NOTICE" />
+    <EmbeddedResource Include="../../ui/birdseye.json" LogicalName="BiRD.BirdsEye.Design.json" />
+    <Content Include="Assets/AndroidBadge.NOTICE.txt" Link="Notices/AndroidBadge.NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="../../Install-BRDService.ps1" LogicalName="Install-BRDService.ps1" />
+  </ItemGroup>
+</Project>

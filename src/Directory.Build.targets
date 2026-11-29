@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup Condition="'$(IncludeSelfTests)' != 'true'">
+    <Compile Remove="**\*SelfTest.cs" />
+    <Compile Remove="**\*SelfTests.cs" />
+    <Compile Remove="**\*Test.cs" />
+    <Compile Remove="**\*Tests.cs" />
+    <Compile Remove="AboutPreview.cs;AdminUiPreview.cs;AndroidUiPreview.cs;CodexPanelPreview.cs;MachineUiPreview.cs;NestViewerPreview.cs;PresencePreview.cs;ToolbarPreview.cs;WorkspaceFeedPreview.cs" />
+  </ItemGroup>
+</Project>

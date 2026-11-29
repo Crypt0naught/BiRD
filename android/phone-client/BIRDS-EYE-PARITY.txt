@@ -1,0 +1,31 @@
+The phone mounts the shared Bird's Eye renderer and native observation adapter
+in both Bird's Eye and Connections. Column order, status meanings, labels,
+freshness policy, official themed badge assets and independent viewer action
+come from the shared contract.
+
+Phone rows are a responsive geometry variant: 56 CSS pixels high with at least
+44 by 44 CSS pixel selectable targets. The shared reference row is 50 pixels;
+the phone does not claim pixel-identical desktop geometry. At narrow widths,
+machine names and versions use accessible ellipsis while fixed indicator slots
+and list/header containment remain intact.
+
+Actual catalog snapshots replace availability with a boolean or unknown and
+prune removed machines. Catalog and authenticated wire presence have separate
+monotonic receipts; cached state/video publication cannot refresh either one.
+Explicit catalog offline controls the inventory indicator; a healthy direct
+session keeps its own raw host status. Existing phone desktop controls contain
+no viewer Eye or Codex-presence toolbar, so no new active-view toolbar is added.
+
+Foreground selection uses production tickets for latest host plus screen mode.
+Deterministic callback-order tests execute that helper; they do not claim to
+simulate Android thread scheduling. Ordinary UI sends retain their explicit
+app.active machine ID while a different selection is pending.
+Queued opened events carry a per-WebView request token and native selection
+generation. The native dispatch and UI receiver both reject an obsolete event;
+automatic opened acknowledgements never act as explicit user navigation.
+Native orientation/media reconciliation rechecks the validated displayed owner.
+
+Run tools/Check-BirdsEye.cjs (redirects to Check-BirdsEye-Parity.cjs),
+Check-BirdsEye-Projection.ps1, Check-BirdsEye-Session-Guards.cjs, and appropriate
+existing keyboard/layout checks. These are local synthetic checks. No device,
+APK, signing or release action is part of this source change.

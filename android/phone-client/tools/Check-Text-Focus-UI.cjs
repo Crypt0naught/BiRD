@@ -1,0 +1,31 @@
+const {chromium}=require(process.env.BIRD_PLAYWRIGHT_MODULE||require('path').join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{pathToFileURL}=require('url');
+const root=path.resolve(__dirname,'..');
+(async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});const checks=[],errors=[];try{
+ const page=await browser.newPage({viewport:{width:900,height:420}});page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{window.sent=[];window.BiRD={send:raw=>sent.push(JSON.parse(raw))};});
+ await page.goto(pathToFileURL(path.join(root,'assets/app.html')).href);
+ await page.evaluate(()=>{receive('machines',{items:[{id:'fixture',name:'Example workstation'},{id:'other',name:'Other workstation'}]});receive('opened',{id:'fixture',name:'Example workstation',screen:'desktop'});receive('state',{id:'fixture',connected:true,control:false,typingSupported:true});sent=[];});
+ const button=()=>page.locator('#desktop .keyboard-launch');
+ const glow=()=>button().evaluate(b=>b.classList.contains('text-focus-available'));
+ const focus=(id='fixture',ttl=500,available=true)=>page.evaluate(({id,ttl,available})=>receive('text-focus',{id,available,expiresAt:Date.now()+ttl}),{id,ttl,available});
+ async function check(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
+ await check('Absent metadata leaves the existing keyboard button tappable',async()=>{assert.equal(await glow(),false);assert.equal(await button().isEnabled(),true);});
+ const position=await button().boundingBox();
+ await check('Verified availability gives a steady passive glow without opening keyboard',async()=>{await focus();assert.equal(await glow(),true);assert.equal(await page.locator('.keyboard').count(),0);assert.deepEqual(await page.evaluate(()=>sent),[]);assert.equal(await button().evaluate(b=>getComputedStyle(b).animationName),'none');});
+ await check('The glow preserves position, size and accessible keyboard meaning',async()=>{assert.deepEqual(await button().boundingBox(),position);assert.match(await button().getAttribute('aria-label'),/Keyboard.*caret available/);assert.equal(await button().getAttribute('aria-expanded'),'false');});
+ fs.mkdirSync(path.join(root,'test-results'),{recursive:true});await page.screenshot({path:path.join(root,'test-results/text-focus-ready.png')});
+ await check('One tap opens the existing keyboard with no preliminary dialog or controller claim',async()=>{await button().click();assert.equal(await page.locator('.keyboard').count(),1);assert.equal(await page.locator('.modal').count(),0);assert.equal(await glow(),false);assert.equal(await button().getAttribute('aria-expanded'),'true');const commands=await page.evaluate(()=>sent);assert.equal(commands.filter(c=>c.action==='keyboard-mode'&&c.enabled).length,1);assert(!commands.some(c=>['control','request','key','text'].includes(c.action)));});
+ await check('The open keyboard retains its distinct active button state',async()=>{assert.equal(await button().evaluate(b=>b.classList.contains('selected')),true);await page.locator('.key-toggle[data-action="keyboard"]').click();assert.equal(await page.locator('.keyboard').count(),0);assert.equal(await button().getAttribute('aria-expanded'),'false');});
+ await check('Network silence expires the indicator locally',async()=>{await focus('fixture',160);assert.equal(await glow(),true);await page.waitForTimeout(220);assert.equal(await glow(),false);});
+ await check('Delayed UI messages cannot revive expired host state',async()=>{await focus('fixture',-100);assert.equal(await glow(),false);});
+ await check('Unavailable or unsupported focus keeps ordinary keyboard access',async()=>{await focus('fixture',500,false);assert.equal(await glow(),false);assert.equal(await button().isEnabled(),true);});
+ await check('Background host focus cannot light the visible desktop icon',async()=>{await focus('other');assert.equal(await glow(),false);});
+ await check('Disconnect clears focus even when a previous availability deadline is pending',async()=>{await focus();assert.equal(await glow(),true);await page.evaluate(()=>receive('state',{id:'fixture',connected:false}));assert.equal(await glow(),false);});
+ await check('Reconnect alone does not restore old focus',async()=>{await page.evaluate(()=>receive('state',{id:'fixture',connected:true}));assert.equal(await glow(),false);});
+ await check('Switching tabs does not carry availability onto the other machine',async()=>{await focus();await page.evaluate(()=>{receive('opened',{id:'other',name:'Other workstation',screen:'desktop'});receive('state',{id:'other',connected:true,control:false});receive('text-focus',{id:'other',available:false,expiresAt:0});});assert.equal(await glow(),false);await focus('fixture');assert.equal(await glow(),false);});
+ await check('A nonsensical future deadline is rejected instead of sticking the glow on',async()=>{await focus('other',10000);assert.equal(await glow(),false);});
+ await check('Portrait and landscape retain keyboard access and never open it from a focus event',async()=>{for(const size of [{width:360,height:800},{width:800,height:360}]){await page.setViewportSize(size);await focus('other');assert.equal(await button().isEnabled(),true);assert.equal(await page.locator('.keyboard').count(),0);assert.equal(await button().boundingBox().then(b=>b.width),64);}});
+ assert.deepEqual(errors,[]);fs.writeFileSync(path.join(root,'test-results/text-focus-ui.json'),JSON.stringify({passed:true,checks,deviceContacted:false,mode:'Actual HTML with stubbed native bridge'},null,2));
+ console.log(`Text focus UI checks passed: ${checks.length}. No phone, live Host or remote input.`);
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1);});

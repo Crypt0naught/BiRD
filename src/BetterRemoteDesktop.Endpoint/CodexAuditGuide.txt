@@ -1,0 +1,19 @@
+AUDIT BIRD USAGE
+
+Review work across the BiRD jobs this session can access. Use the selected Nest account and register the actual chat as described below. The audit uses existing job membership. Keep the review read-only and report inaccessible jobs or evidence as gaps in coverage.
+
+1. Use nest-job with an explicit JSON request file. Start with job-list using this chat's registered agent UUID.
+
+{"op":"job-list","agent":"THIS_AGENT_UUID"}
+
+For each visible job, use job-read, job-slices, job-records and job-audit with the actual job tag. Advance through result pages using the returned cursor as the next after value.
+
+{"op":"job-audit","agent":"THIS_AGENT_UUID","jobTag":"ACTUAL_JOB_TAG","after":0}
+
+2. Compare planned work, check-ins, reviews, evidence, and relevant authorized session or tool records. For each documented action, record its job, session or agent, operation, tool route, time and evidence reference. A Nest record can corroborate BiRD use. A shell invocation of brd or brd-dev counts as BiRD CLI use. Establish outside activity from a relevant authorized record or an explicit operator report.
+
+3. Classify findings as BiRD used, Outside BiRD, or Evidence missing. For Outside BiRD, determine whether BiRD lacked the operation, an available BiRD route was missed, or a specific failure blocked it. Verify both BiRD MCP and CLI capabilities for the version that was in use. Distinguish an operational or permissions block from a missing feature.
+
+4. For each gap, include its evidence, impact, safe reproduction, and the smallest BiRD change that would cover it. For an existing capability, identify the command or handoff instruction that would have helped. For a missing capability, identify the proposed tool or connector and how to verify it. Record unknowns and the evidence needed to resolve them.
+
+5. Share the findings with the Nest administrator or requesting lead via BirdBox or the active job thread. Include the jobs and evidence reviewed, the gaps with the greatest impact, and any limitations of the audit. Use redacted summaries and authorized evidence references.

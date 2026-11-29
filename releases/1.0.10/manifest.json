@@ -1,0 +1,37 @@
+{
+  "version": "1.0.10",
+  "sourceCommit": "1954fd8b579a265c7b08e43e40abf596f29d57fd",
+  "assets": [
+    {
+      "name": "BiRD-Setup-1.0.10-win-x64.exe",
+      "relativePath": "BiRD-Setup-1.0.10-win-x64.exe",
+      "bytes": 460750346,
+      "sha256": "DF767989BC8AE8C2A53A67A980E00A9EDDF805BF3135E87BF64B17DCE252611D"
+    },
+    {
+      "name": "BiRD-ClientSetup-1.0.10-win-x64.exe",
+      "relativePath": "BiRD-ClientSetup-1.0.10-win-x64.exe",
+      "bytes": 151260682,
+      "sha256": "EA779F4FE3E90307EDB2D50A9E5ED411CC175DD698338E5F43CE411DDF7EDA37"
+    },
+    {
+      "name": "BiRD-HostOnly-1.0.10-win-x64.exe",
+      "relativePath": "BiRD-HostOnly-1.0.10-win-x64.exe",
+      "bytes": 104097820,
+      "sha256": "A595EDC04DC7F6198583DAEF16D247411914B304A2947F2C637D06517AAB439C"
+    },
+    {
+      "name": "BiRD-Developer-1.0.10-win-x64.zip",
+      "relativePath": "BiRD-Developer-1.0.10-win-x64.zip",
+      "bytes": 94230399,
+      "sha256": "9ED2DD30C2A4CF23F03DE3AEFAADE0952F6B5302B6A2641E09BA17F2FF97D351"
+    },
+    {
+      "name": "brd-client.exe",
+      "relativePath": "BetterRemoteDesktop-client-win-x64/brd-client.exe",
+      "bytes": 52652640,
+      "sha256": "79B2BB2D641FF70F929EF4742E5D2371B84936F219E60AFBC2FD68BB2DFD770F"
+    }
+  ],
+  "developerCliSha256": "FB3E54D299B6E9109BF75D043256C1E3CD2E8AA648E9887DF5833C767E54EDEA"
+}

@@ -1,0 +1,94 @@
+package com.bird.watcher.tv;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.Collections;
+public final class BirdEyeProjectionCheck {
+ static int checks;
+ static JSONObject obj(Object... v){return BirdEyeProjection.object(v);}
+ static void check(boolean ok,String name){if(!ok)throw new AssertionError(name);checks++;System.out.println("PASS "+name);}
+ static JSONObject row(BirdEyeProjection p,JSONObject item,boolean connected,long now){return p.project(item,connected,"direct",null,now);}
+ static long rev(JSONObject item){String value=item.optString("presenceRevision");return Long.parseLong(value.substring(value.indexOf(':')+1));}
+ public static void main(String[] args){
+  BirdEyeProjection p=new BirdEyeProjection();long epoch=p.epoch();
+  JSONObject profile=obj("name","Fixture","endpoint",obj("token","DO_NOT_FORWARD"));
+  JSONObject a=BirdEyeProjection.profileInventory("a",profile);
+  p.receiveInventory(new JSONArray().put(a),1000,epoch);
+  check(row(p,a,false,1000).isNull("online")&&!a.has("endpoint")&&!row(p,a,false,1000).has("presenceRevision"),"A saved profile is unknown and excludes credentials");
+  JSONObject actor=obj("id","viewer","name","Fixture user","clientKind","codex","agentThread","thread","interactionPlatform","android","secret","DO_NOT_FORWARD");
+  JSONObject presence=obj("viewers",new JSONArray().put(actor),"controller",actor,"activity",obj("actor",actor,"connected",true,"persistent",true,"transferring",true));
+  JSONObject inventory=obj("id","a","name","Fixture","online",true,"hostVersion","1.0.27+old","hostBuild","explicit","lastCheckIn","reported-check-in","presence",presence);
+  p.receiveInventory(new JSONArray().put(inventory),1100,epoch);JSONObject fresh=row(p,inventory,false,1100);long revision=rev(fresh);
+  check(fresh.number("presenceAgeMs")==0&&fresh.optString("hostBuild").equals("explicit")&&fresh.optString("lastCheckIn").equals("reported-check-in"),"Actual nested inventory records receipt and public version/build/check-in");
+  check(!fresh.toString().contains("DO_NOT_FORWARD"),"Presence sanitizes private fields");
+  JSONObject cached=row(p,inventory,false,22101);
+  check(rev(cached)==revision&&cached.number("presenceAgeMs")==21001,"Cached/video publication cannot renew receipt");
+  p.receiveStatus("a",obj("version","1.0.28+new","presence",obj("viewers",new JSONArray(),"controller",JSONObject.NULL)),22200,epoch);
+  JSONObject live=row(p,a,true,22200);
+  check(Boolean.TRUE.equals(live.opt("online"))&&live.optString("hostBuild").equals("new"),"Authenticated own-host status proves availability and replaces stale build");
+  check(live.optJSONObject("presence").optJSONArray("viewers").length()==0,"Explicit empty viewers remains known zero");
+  long liveRevision=rev(live);
+  p.receiveStatus("a",obj("version","legacy"),22300,epoch);JSONObject legacy=row(p,a,true,22400);
+  check(!legacy.has("hostBuild")&&rev(legacy)==liveRevision&&legacy.number("presenceAgeMs")==200,"Missing presence does not renew and new version clears unrelated build");
+  JSONObject dropped=row(p,a,false,22500);
+  check(dropped.isNull("online")&&dropped.optString("presenceRevision").startsWith("catalog:")&&dropped.number("presenceAgeMs")==21400,"Disconnected catalog excludes wire presence and preserves only the original catalog receipt age");
+  JSONObject offline=obj("id","a","online",false);
+  check(Boolean.FALSE.equals(row(p,offline,true,22500).opt("online")),"Explicit Nest offline wins even after newer direct status");
+  check(!live.has("local")&&!live.has("verifiedLAN"),"Saved/direct route does not fabricate verified LAN");
+  p.receivePresence("a",obj("activity",obj("actor",actor)),23000,epoch);
+  check(!row(p,a,true,23000).optJSONObject("presence").has("viewers"),"Missing viewer list remains unknown, not zero");
+  check(rev(row(p,a,true,23000))>liveRevision,"Actual control-state receipt advances observation revision");
+  JSONArray many=new JSONArray();for(int i=0;i<70;i++)many.put(i==69?"unknown viewer":actor);
+  p.receivePresence("a",obj("viewers",many),24000,epoch);
+  check(row(p,a,true,24000).optJSONObject("presence").optJSONArray("viewers").length()==70,"Unknown entries preserve observed viewer count above 64");
+  check(row(p,a,true,23999).isNull("presenceAgeMs"),"Future monotonic receipt is unknown rather than fresh");
+  profile.put("presence",presence);JSONObject actualProfile=BirdEyeProjection.profileInventory("b",profile);p.receiveInventory(new JSONArray().put(actualProfile),25000,epoch);
+  check(row(p,actualProfile,false,25000).has("presenceRevision")&&row(p,actualProfile,false,25000).isNull("online"),"Authorized regular-profile nested telemetry is retained without invented availability");
+  p.reset();check(!p.receiveStatus("a",obj("version","old-account","presence",presence),26000,epoch)&&!p.receiveInventory(new JSONArray().put(inventory),26000,epoch),"Late Host and inventory RPC replies from signed-out epoch are rejected");
+  check(!row(p,a,false,26000).has("presenceRevision")&&!row(p,a,false,26000).has("hostVersion"),"Identity reset removes all prior account metadata");
+  p.receivePresence("a",presence,27000,p.epoch());check(rev(row(p,a,true,27000))>revision,"Revision cannot collide after identity reset");
+  BirdEyeProjection snapshots=new BirdEyeProjection();long se=snapshots.epoch();
+  snapshots.receiveInventory(new JSONArray().put(inventory),1000,se);
+  snapshots.receiveInventory(new JSONArray().put(a),1100,se);
+  check(row(snapshots,a,false,1100).isNull("online")&&!row(snapshots,a,false,1100).has("presence"),"Known-online catalog then omitted availability/presence becomes unknown without stale catalog viewers");
+  snapshots.receiveInventory(new JSONArray().put(offline),1200,se);
+  snapshots.receiveStatus("a",obj("version","actual-wire","presence",presence),1300,se);
+  snapshots.receiveInventory(new JSONArray().put(a),1400,se,Collections.singleton("a"));
+  check(Boolean.TRUE.equals(row(snapshots,a,true,1400).opt("online"))&&row(snapshots,a,true,1400).number("presenceAgeMs")==100,"Old offline inventory then unknown allows the current authorized wire's actual availability and original receipt");
+  long wireRevision=rev(row(snapshots,a,true,1400));
+  snapshots.receiveInventory(new JSONArray().put(inventory),1500,se,Collections.singleton("a"));
+  check(row(snapshots,inventory,true,1500).optString("presenceRevision").startsWith("catalog:")&&row(snapshots,inventory,true,1500).number("presenceAgeMs")==0,"Catalog selects its newer actual receipt ahead of an older still-authorized wire receipt");
+  snapshots.receiveInventory(new JSONArray().put(a),1600,se,Collections.singleton("a"));
+  check(rev(row(snapshots,a,true,1600))==wireRevision&&row(snapshots,a,true,1600).optString("presenceRevision").startsWith("wire:")&&row(snapshots,a,true,1600).number("presenceAgeMs")==300,"Fresh authorized wire survives catalog telemetry removal without changing its revision or age");
+  check(fresh.optString("presenceRevision").startsWith("catalog:")&&snapshots.wireFields("a",true,1600).optString("wirePresenceRevision").equals("wire:"+wireRevision),"Selected catalog and wire-only output revisions explicitly identify their observation source");
+  snapshots.receiveInventory(new JSONArray().put(a),22001,se,Collections.singleton("a"));
+  check(!row(snapshots,a,true,22001).has("presence"),"Omitted catalog observation cannot preserve an expired wire presence");
+  snapshots.receiveInventory(new JSONArray().put(inventory),23000,se);
+  long removedIncarnation=snapshots.incarnation("a");
+  snapshots.receiveInventory(new JSONArray(),23100,se,Collections.singleton("a"));
+  snapshots.receiveInventory(new JSONArray().put(a),23200,se);
+  check(!row(snapshots,a,false,23200).has("presence")&&!row(snapshots,a,false,23200).has("hostVersion")&&row(snapshots,a,false,23200).isNull("online"),"Removal and reappearance never resurrect catalog metadata or presence, even with an old wire ID");
+  check(!snapshots.receiveStatus("a",obj("version","old reply","presence",presence),23300,se,removedIncarnation)&&!snapshots.receivePresence("a",presence,23300,se,removedIncarnation)&&!row(snapshots,a,true,23300).has("presence"),"RPC replies begun before removal cannot populate a reappeared row with the same ID");
+  long unchanged=snapshots.incarnation("a");snapshots.receiveInventory(new JSONArray().put(a),23400,se);
+  check(unchanged==snapshots.incarnation("a")&&snapshots.receiveStatus("a",obj("presence",presence),23500,se,unchanged),"Unchanged catalog row preserves its incarnation and permits a subsequent current wire reply");
+  snapshots.receiveStatus("a",obj("presence",presence),24000,se);
+  JSONObject wire=snapshots.wireFields("a",true,24001);
+  check(wire.optJSONObject("wirePresence").optJSONArray("viewers").length()==1&&wire.number("wirePresenceAgeMs")==1&&Boolean.FALSE.equals(row(snapshots,offline,true,24001).opt("online")),"Actual Direct wire receipt remains available separately while catalog inventory is offline");
+  check(snapshots.wireFields("a",true,45001).number("wirePresenceAgeMs")==21001&&snapshots.wireFields("a",false,24001).isNull("wirePresence"),"Wire-only projection preserves stale age and exposes no disconnected presence");
+  snapshots.receiveInventory(new JSONArray().put(a),24100,se);
+  check(!row(snapshots,a,false,24100).has("presence")&&row(snapshots,a,true,24100).isNull("online"),"Role visibility or wire authorization loss clears wire-only presence and availability proof");
+  String activityAt="2026-11-09T10:30:00Z";JSONObject historyProfile=obj("name","Recent fixture","online",false,"recentActivityAt",activityAt,"recentTriggers",new JSONArray().put(obj("kind","codex-connected","at",activityAt,"actor",obj("name","Android worker","interactionPlatform","android","secret","DO_NOT_FORWARD"),"command","DO_NOT_FORWARD")).put(obj("kind","viewer-joined","at","2026-11-09T10:20:00Z")).put(obj("kind","host-online","at","2026-11-09T10:10:00Z")));
+  for(int i=0;i<12;i++)historyProfile.optJSONArray("recentTriggers").put(obj("kind","host-online","at","2026-11-09T10:00:00Z"));
+  JSONObject historyItem=BirdEyeProjection.profileInventory("history",historyProfile);JSONObject recent=row(snapshots,historyItem,false,3600000);
+  check(recent.optString("recentActivityAt").equals(activityAt)&&recent.optJSONArray("recentTriggers").length()==10&&Boolean.FALSE.equals(recent.opt("online")),"Offline assigned TV row preserves Nest recent activity and only the last ten typed triggers without host queries");
+  check(recent.optJSONArray("recentTriggers").optJSONObject(0).optJSONObject("actor").optString("interactionPlatform").equals("android")&&!recent.toString().contains("DO_NOT_FORWARD"),"TV history retains explicit Android actor metadata while excluding private actor/command fields");
+  check(!row(snapshots,obj("id","legacy","name","Legacy"),false,3600000).has("recentTriggers"),"TV legacy catalog without recorded events stays unknown");
+  JSONObject invalid=row(snapshots,obj("id","invalid","recentTriggers",new JSONArray().put(obj("kind","unknown","at",activityAt)).put(obj("kind","host-online","at","bad-time"))),false,3600000);
+  check(invalid.optJSONArray("recentTriggers").length()==0,"TV history rejects unknown kinds and invalid timestamps instead of rendering raw event data");
+  JSONObject toolEvent=new JSONObject().put("kind","codex-tool").put("at","2026-11-09T10:30:00Z").put("source","mcp").put("tool","bird_snapshot").put("id","00000000-0000-4000-8000-000000000001").put("machineName","Build runner").put("token","DO_NOT_FORWARD");
+  JSONArray toolHistory=BirdEyeProjection.recentCodexTriggers(new JSONArray().put(toolEvent).put(new JSONObject().put("kind","viewer-joined").put("at","2026-11-09T10:30:00Z")));
+  check(toolHistory.length()==1&&toolHistory.optJSONObject(0).optString("tool").equals("bird_snapshot")&&toolHistory.optJSONObject(0).optString("machineName").equals("Build runner")&&!toolHistory.toString().contains("DO_NOT_FORWARD"),"Codex history forwards explicit tool and machine labels while excluding human events and private fields");
+  toolEvent.put("tool","bird_snapshot --token DO_NOT_FORWARD");
+  check(BirdEyeProjection.recentCodexTriggers(new JSONArray().put(toolEvent)).length()==0,"Codex history rejects raw command arguments as a tool identity");
+  System.out.println("{\"checks\":"+checks+",\"passed\":true,\"deviceContacted\":false,\"productionProjectionExercised\":true}");
+ }
+}

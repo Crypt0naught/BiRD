@@ -1,0 +1,19 @@
+.portrait.settings{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+.settings .card{width:100%;max-width:100%;min-width:0}
+.settings .detail-grid{grid-template-columns:minmax(90px,.38fr) minmax(0,1fr);gap:10px 14px;align-items:start}
+.settings .detail-grid>span,.settings p,.settings h2{min-width:0;overflow-wrap:anywhere}
+.settings .primary,.settings .secondary{width:100%;max-width:100%;min-width:0;min-height:44px;white-space:normal}
+.settings .host-build{margin-top:5px;font-size:12px;color:var(--sub)}
+.settings .host-build code{display:block;overflow-wrap:anywhere;white-space:normal}
+#host-update-settings{display:grid;gap:12px}
+.bird-details{min-width:0;max-width:100%;overflow-x:hidden}
+.bird-details .detail-grid{grid-template-columns:minmax(90px,.38fr) minmax(0,1fr);gap:10px 14px;align-items:start}
+.bird-details .detail-grid>span,.bird-details p,.bird-details h3,.bird-details #viewer-participants{min-width:0;overflow-wrap:anywhere}
+.bird-details>.secondary{width:100%;min-width:0;min-height:44px;white-space:normal}
+.bird-details .host-build{font-size:12px;color:var(--sub)}
+.bird-details .host-build summary{min-height:24px;cursor:pointer}
+.bird-details .host-build code{display:block;margin-top:6px;overflow-wrap:anywhere;white-space:normal}
+.bird-details time{display:grid;gap:4px}
+.bird-details time>span+span{font-size:12px;color:var(--sub)}
+.bird-details .bird-route-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+.bird-details .bird-route-actions>button{min-width:0;min-height:44px;padding:9px 5px;white-space:normal;overflow-wrap:anywhere}

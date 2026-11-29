@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/BetterRemoteDesktop/TypingCaretCache.cs" Link="Production/TypingCaretCache.cs" />
+    <Compile Include="../../src/BetterRemoteDesktop/TypingPreviewGeometry.cs" Link="Production/TypingPreviewGeometry.cs" />
+    <Compile Include="../../src/BetterRemoteDesktop/TextFocusState.cs" Link="Production/TextFocusState.cs" />
+  </ItemGroup>
+</Project>

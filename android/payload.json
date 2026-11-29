@@ -1,0 +1,49 @@
+﻿{
+    "format":  1,
+    "package":  "com.bird.watcher",
+    "version":  "0.1.64",
+    "versionCode":  65,
+    "minSdk":  29,
+    "apk":  "BiRD-Watcher.apk",
+    "preview":  true,
+    "adbVersion":  "37.0.2",
+    "adbArchiveUrl":  "https://dl.google.com/android/repository/platform-tools_r37.0.2-win.zip",
+    "adbArchiveSha256":  "6D93A5E63BC1654B70B7B94BEC5C6AB46DB113DF0265BEB314055DD253772B58",
+    "files":  [
+                  {
+                      "name":  "BiRD-Watcher.apk",
+                      "length":  6061088,
+                      "sha256":  "5C7DE18D261811B48DDB50FB9E887EEA8942562F27314FD9ECC17186283F44F2"
+                  },
+                  {
+                      "name":  "adb.exe",
+                      "length":  8595608,
+                      "sha256":  "33D55F38B85842C2DAB9EB1379A34EB0F717D6BAAC9ED294D3D0ABE59C893BEB"
+                  },
+                  {
+                      "name":  "AdbWinApi.dll",
+                      "length":  108184,
+                      "sha256":  "B4ADEEBB09862DE84C2F142DA20CB8049D4AABCD074A5C2AEE5EC918F5532FDE"
+                  },
+                  {
+                      "name":  "AdbWinUsbApi.dll",
+                      "length":  73368,
+                      "sha256":  "91FEC43E4DFF173C315B34645DD21D2DC1E5995B1DB32E2D3911BAF92DACCCA4"
+                  },
+                  {
+                      "name":  "libwinpthread-1.dll",
+                      "length":  243016,
+                      "sha256":  "705650F94279C51CF427FAFF457403015BBDB2C9899778B77F9FA88E74F31E4C"
+                  },
+                  {
+                      "name":  "NOTICE.txt",
+                      "length":  1155305,
+                      "sha256":  "50BA5419A9E1F9E1236DEC2AABB18C0A179D225E29155567C9B0BAF2FC94A302"
+                  },
+                  {
+                      "name":  "source.properties",
+                      "length":  38,
+                      "sha256":  "900F0DF9C24FF27F7A97E966101AF5DE125569A3E58C434C770E5BB4095E80B2"
+                  }
+              ]
+}

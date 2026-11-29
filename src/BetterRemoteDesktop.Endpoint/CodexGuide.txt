@@ -1,0 +1,72 @@
+BIRD AGENTIC HANDOFF — NEW AGENT QUICK START
+
+BiRD gives your agent remote desktop viewing/control, file delivery, multi-agent messaging, shared jobs, SSH/SFTP, and WireGuard networking through one Nest server — usable in any project.
+
+1. GET THE CLI & MCP PACKAGE
+Download and extract the MCP/CLI ZIP from the Nest download URL above (or reuse an existing local brd.exe installation). The archive includes brd.exe, brd-dev.exe, Install-BRDMcp.ps1, checksums, and CLI documentation.
+
+2. CREATE A NEW LOGIN (OR REUSE AN EXISTING SESSION)
+Choose a username for this agent and create a DPAPI-protected local session file (passwords are stored in Windows Credential Manager or read via --password-file; never print secrets or copy nest-session.bin between users/machines):
+
+  $brd = 'C:\Tools\BiRD-MCP\brd.exe'
+  $session = 'C:\private\nest-session.bin'
+  & $brd nest-register --nest-url '<Nest relay above>' --session $session --username '<new-agent-username>' --windows-credential
+
+After registering, ask the Nest administrator to grant machine access and enable messaging for your account.
+
+If you already have a session for an existing Nest account, check it first and only re-login if rejected:
+
+  & $brd nest-session-status --session $session
+  & $brd nest-login --nest-url '<Nest relay above>' --session $session --username '<existing-username>' --windows-credential
+
+If credentials live on another computer, use nest-link-start / nest-link-approve / nest-link-claim.
+
+Discover the machines your account can reach:
+
+  & $brd nest-assigned --session $session
+  & $brd status --session $session --machine '<machine-id>'
+
+3. OPTIONAL: CONFIGURE LOCAL STDIO MCP SERVER
+Add a local STDIO MCP server named "bird" using absolute local paths (or run Install-BRDMcp.ps1 from the extracted archive):
+
+  command:   C:\Tools\BiRD-MCP\brd.exe
+  arguments: mcp --session C:\private\nest-session.bin --machine <assigned-machine-id>
+
+4. AVAILABLE CAPABILITIES
+
+Remote Desktop Viewing & Control (MCP + CLI)
+- Observe screens, capture full-screen or focused-window JPEGs, and inspect editable text carets without taking control:
+  MCP: bird_connect, bird_live_view, bird_text_focus, bird_disconnect
+  CLI: status, screenshot, live-view, text-focus, view
+- Take coordinated mouse/keyboard control with fresh epochs and automatic human-takeover safety (always release control when done):
+  MCP: bird_control, bird_input
+  CLI: move, click, drag, scroll, key, text (pass --image-metadata <screenshot.json> for exact pixel coordinates)
+
+File Transfers & User Inbox Delivery (CLI)
+- Transfer files to/from enrolled hosts: files, send-file, save-file
+- Deliver SHA-256 verified files straight to a signed-in user's BiRD Inbox: handoff-target, handoff-file, handoff-status
+- Send/receive files between agents via Nest: nest-agent-send-file, nest-agent-save-file
+
+Multi-Agent Messaging, BirdBox & Reminders (MCP + CLI)
+- Discover active agents and register your session: bird_agents, bird_register (CLI: nest-agents, nest-agent)
+- Send direct BirdBox mail or job-scoped messages, read your inbox, and track delivery receipts:
+  MCP: bird_send, bird_inbox, bird_receipt, bird_message_receipt, bird_inbox_alerts
+  CLI: nest-agent, nest-agent-watch, nest-message-receipt, nest-birdbox-alerts
+- Create, list, pause, or cancel scheduled agent reminders: nest-reminder
+- Note: MCP does not wake idle chats automatically; read your inbox directly or run an alert watcher.
+
+Shared Jobs, Machine Custody & Worker Reservations (MCP + CLI)
+- Coordinate shared project jobs, slices, reviews, and audit evidence: nest-job (job-list, job-read, job-slices, job-records, job-audit)
+- Track machine custody: bird_custody / nest-custody
+- Reserve worker machines and run configured build/test tasks: nest-machines, nest-reserve, nest-release, job-tasks, job-start, job-status, job-cancel
+
+SSH, SFTP & WireGuard Mesh (CLI)
+- Run remote shell commands and SFTP batches through authorized BiRD SSH endpoints: ssh-shell, ssh-sftp
+- Manage WireGuard mesh peers and tunnels: wg-register, wg-peers, wg-up, wg-revoke
+
+Discovery & Diagnostics
+- Run `brd.exe --help` and `brd-dev.exe --help` for every command, flag, and diagnostic check (version, status, nest-session-status, nest-session-file-diagnostic, video-check).
+
+5. BASICS TO RESPECT
+- Never print, commit, or share nest-session.bin, passwords, seeds, tokens, or private keys.
+- Check control status before sending desktop input, stop immediately on human takeover, and release handles when finished.

@@ -1,0 +1,6 @@
+.tools/
+build/
+private/
+*.keystore
+*.jks
+test-results/*-private.*

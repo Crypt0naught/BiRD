@@ -1,0 +1,9 @@
+Android robot modification: head-and-eyes overlay from BiRD Watcher's
+design/android-badge-overlay.svg. Source artwork by Google, used under
+Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+Android is a trademark of Google LLC.
+Guidelines: https://developer.android.com/distribute/marketing-tools/brand-guidelines
+
+The overlay identifies an agent's explicitly reported Android interaction
+link. It is a separate layer over the unmodified Codex app asset, not a
+BiRD logo or an endorsement by Google or OpenAI.

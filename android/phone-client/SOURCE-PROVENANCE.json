@@ -1,0 +1,286 @@
+{
+  "format": 1,
+  "scope": "Historical provenance of the released 0.1.10 import. The file hashes below describe that import, not subsequent source checkpoints.",
+  "currentRelease": {
+    "version": "0.1.19",
+    "versionCode": 20,
+    "apkPath": "../BiRD-Watcher.apk",
+    "apkLength": 214843,
+    "apkSha256": "B7E7CC002573886323D06CAAB6E6A4D8CBF84D86613A696C357D3A9F637FB55B",
+    "signerSha256": "BE6004E16F2502F7B1BE1910A54E3AE8E2DB0F37C7D37EFB31DD0E0A2F33F1E6",
+    "sourceCommit": "3e0a88226f2637fcf0703c66384cfb3c38a439f5",
+    "sourceBasis": "Exact phone source at the sourceCommit. All 19 APK assets independently compared with that source.",
+    "acceptance": "Android build versionCode 20 and retained signer verified. All 19 APK assets match source; the previous 0.1.17 APK is rejected by the new gate. The packaged renderer passes 93 headless checks, including ten retained events and verified/device-reported actor labels. Native projection and phone layout fixtures pass. No physical phone input or installation performed."
+  },
+  "sourceEvolution": {
+    "scope": "Historical source-only parity checkpoint; see currentRelease for the later phone release.",
+    "baseCommit": "2a439d214e3505a85b5262b3756c28e78ad96a12",
+    "checkpoint": "Shared Bird's Eye phone and TV integration; local UI, projection and ownership fixtures verified, with both Android source trees compiled.",
+    "reviewedSourceOverlaySha256": "49AB48E7B852048092B601817C37A88F5E10D1D20006BEA9BC78A6B6F61255E0",
+    "newApkProduced": false,
+    "onDeviceAcceptance": "Pending a separately versioned package and device test. Released APK and feed pins remain unchanged."
+  },
+  "package": "com.bird.watcher",
+  "version": "0.1.10",
+  "versionCode": 11,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "sourceArchive": "source.zip",
+  "sourceArchiveSha256": "5D686A9A21A2792950A03667507DA18F32CCF0C56A613EBE20742F2D78C3F8D0",
+  "apkPath": "../BiRD-Watcher.apk",
+  "apkLength": 173056,
+  "apkSha256": "DC672115333B953F14AE45FB540B142CBC72F2B0119EBF0A2CAA07C58DF1388F",
+  "signerSha256": "BE6004E16F2502F7B1BE1910A54E3AE8E2DB0F37C7D37EFB31DD0E0A2F33F1E6",
+  "import": "Exact reviewed 47-file public source archive; existing public bootstrap and ignore rules retained separately. No operational device helpers or signing keys.",
+  "files": [
+    {
+      "path": "src/com/bird/watcher/AuthStore.java",
+      "length": 2787,
+      "sha256": "E9D1728072318F01D094E40B8B01E2D47317E7D08C5593ECFB14EE78CA25C5FE"
+    },
+    {
+      "path": "src/com/bird/watcher/BuildConfig.java",
+      "length": 191,
+      "sha256": "CFEBB82AD4BA1B92EEB05C9F79813DDFA9288EF710F0A8890F7D5EF636D14421"
+    },
+    {
+      "path": "src/com/bird/watcher/ClipboardImageProvider.java",
+      "length": 1752,
+      "sha256": "AC3C88D1EFDE14839356BB99C50A5EC822542C67DA86252F95A1AEE55A2F7102"
+    },
+    {
+      "path": "src/com/bird/watcher/ClipboardSync.java",
+      "length": 16717,
+      "sha256": "81822BAF40D68473D9C2BC3FEE9A4062AEF7BC69333D7427E093CF89B78E0FFF"
+    },
+    {
+      "path": "src/com/bird/watcher/Engine.java",
+      "length": 33738,
+      "sha256": "0EF116583BD2F7449E81438F4B29771855B08F485588B79CDE85AF96416232FB"
+    },
+    {
+      "path": "src/com/bird/watcher/MainActivity.java",
+      "length": 24108,
+      "sha256": "25668E821AEEB972B0CEF0BD30EB61D5E74D7E06D91E6D91DE17C4391ADF1642"
+    },
+    {
+      "path": "src/com/bird/watcher/ManualPreview.java",
+      "length": 3079,
+      "sha256": "1347E71F2CF63AB4A4E059222A242F597C435D9F34BEF63BAB2E3ABDF82D7C6D"
+    },
+    {
+      "path": "src/com/bird/watcher/ManualPreviewPreferences.java",
+      "length": 1229,
+      "sha256": "8DD6F860CEE995C9E6243D93306A95DFD73E03C96E9F1A2A3BA82640DBEADC83"
+    },
+    {
+      "path": "src/com/bird/watcher/ManualPreviewVideo.java",
+      "length": 4359,
+      "sha256": "5F84D896D72786322896DC496D331B589F3C5D8FA081B1C88CB2EA0CD1AE5421"
+    },
+    {
+      "path": "src/com/bird/watcher/Protocol.java",
+      "length": 12488,
+      "sha256": "DCEF2922AC76D2FC8A7EDADDC6AC5978C6A70C412ED9555C79EA33D7627897B7"
+    },
+    {
+      "path": "src/com/bird/watcher/ScreenshotCursor.java",
+      "length": 963,
+      "sha256": "55A5FDE7CA86FF418EE2C6347BDE68805648D23CE919CF59C52F3697E01147A1"
+    },
+    {
+      "path": "src/com/bird/watcher/ScreenshotPolicy.java",
+      "length": 406,
+      "sha256": "209787FF2CC9AE0BCE95960BF49473819C1DF14BBA3899817136B15B29BB00CB"
+    },
+    {
+      "path": "src/com/bird/watcher/ScreenshotSyncService.java",
+      "length": 6378,
+      "sha256": "1A592C4099856C8FBCD1CA487A11354F31A5256B83D4B7A45330E656DFE5E645"
+    },
+    {
+      "path": "src/com/bird/watcher/UpdateManager.java",
+      "length": 8106,
+      "sha256": "9D4BBBCF652D3E18BA29610072214CEC7633FAFA12FAA0047CC442B507D1698C"
+    },
+    {
+      "path": "src/com/bird/watcher/UpdatePolicy.java",
+      "length": 2138,
+      "sha256": "FC197E043F3FC37D63023FCFAA5666B803BBD2B940B9E33662DBAC081A80D77D"
+    },
+    {
+      "path": "src/com/bird/watcher/UpdateReceiver.java",
+      "length": 1001,
+      "sha256": "92D6A60FE4C41F9FB45955801679B22D3A964A3B34CEC3FA4F3B2CF18681B7E5"
+    },
+    {
+      "path": "src/com/bird/watcher/Video.java",
+      "length": 5682,
+      "sha256": "413924F0EFA6A13092064ED386AA6464A8A5FDACFF6E2B78086312B069224705"
+    },
+    {
+      "path": "src/com/bird/watcher/WatcherApp.java",
+      "length": 1125,
+      "sha256": "AE6B49688DBC43B7183B0141204EEFEA928BC78DE4DA1F1021CA390BA711F19B"
+    },
+    {
+      "path": "assets/android-badge-overlay.svg",
+      "length": 490,
+      "sha256": "260E6F80B1B776A8269659C0D46AED62FE9E98760D897B7FD0A505DAE7B265F5"
+    },
+    {
+      "path": "assets/app.html",
+      "length": 50309,
+      "sha256": "489618B9D0ED97B3C809CFB5FF7BEEE02651B115557A2095DC44338B3143FE1F"
+    },
+    {
+      "path": "assets/bird.png",
+      "length": 37945,
+      "sha256": "099755F31FBB812022B243D5415ADE31E57169C7300CBC9812347595175CD273"
+    },
+    {
+      "path": "assets/codex.png",
+      "length": 2103,
+      "sha256": "37888464FDB187A4DD395EAFAAF52F48347F15B760794D6172CB93FBDC4173C8"
+    },
+    {
+      "path": "assets/CodexBadge.NOTICE.txt",
+      "length": 690,
+      "sha256": "61A01677764A38BE963AD37AF5852C1746252A1C2AB157BD5B5827C38684C36F"
+    },
+    {
+      "path": "assets/icons.js",
+      "length": 10713,
+      "sha256": "975315A15B8D56E1FC86A599DB31E53BE9BFEBC7883CB1E07541EF519C64CD43"
+    },
+    {
+      "path": "assets/lucide-LICENSE.txt",
+      "length": 3208,
+      "sha256": "B495047BD93A9B06913511076F504DABA17D5BBEB3E0650F3BB53A4220329C57"
+    },
+    {
+      "path": "res/drawable/bird.png",
+      "length": 37945,
+      "sha256": "099755F31FBB812022B243D5415ADE31E57169C7300CBC9812347595175CD273"
+    },
+    {
+      "path": "res/xml/network_security_config.xml",
+      "length": 223,
+      "sha256": "54213F65E3C84E77409C9307BB54DA9685E70CC43BC5A1DD8C07DB7FA192B84E"
+    },
+    {
+      "path": "tools/Build.ps1",
+      "length": 3676,
+      "sha256": "FD78DFD0424DA89E2F74F31CDEC11F81A6EB54A9C50EB409BF71C6912742BBA1"
+    },
+    {
+      "path": "tools/Check-BirdsEye.cjs",
+      "length": 6654,
+      "sha256": "BC02E1D559824A863840684AD898C41D43F6E6B89F06C0DCD6A29083F84E489A"
+    },
+    {
+      "path": "tools/Check-Keyboard.cjs",
+      "length": 7062,
+      "sha256": "D15C1D38771DD3DD99A988F48833415CFB7E42C1497FCD81DDB05F0916424A3D"
+    },
+    {
+      "path": "tools/Check-Manual-Model.ps1",
+      "length": 1109,
+      "sha256": "F210EE762BA03991431E4606B38C4E9802E4ED0AA9612609620786D86E4F0F36"
+    },
+    {
+      "path": "tools/Check-Manual-Preview.cjs",
+      "length": 9551,
+      "sha256": "BDFD9CB92AF002AF70C925FD01B612ED932D23A6788293F132E3E6FC3C31095E"
+    },
+    {
+      "path": "tools/Check-Manual-Reader.ps1",
+      "length": 2030,
+      "sha256": "1C2542B90038D07FA66F7B25BAA70F117740FAA7E11E2B3BF52CF61560580BAD"
+    },
+    {
+      "path": "tools/Check-Overlay-Safety.cjs",
+      "length": 4219,
+      "sha256": "BE4094E0802948378F5ECEAA9F8EFAD78FFC9D7E3F5A5AE94F5EE53B06070199"
+    },
+    {
+      "path": "tools/Check-Touchpad.cjs",
+      "length": 8034,
+      "sha256": "6E00AC4E02FE6822CDA980B835F1F3536F3851673EBACDED0BC36F7199C3E37D"
+    },
+    {
+      "path": "tools/Check-Viewport.cjs",
+      "length": 5169,
+      "sha256": "0B2225A55A8BD6F86A317CCC14B48BE5959378E406395DFAADB1445B606A7B4A"
+    },
+    {
+      "path": "tools/manual-model-tests/ManualPreviewCheck.java",
+      "length": 6077,
+      "sha256": "BB622A9476B98440CD49A79354685663F464813D8803E88A1A8351FE247F2973"
+    },
+    {
+      "path": "tools/manual-model-tests/android/content/Context.java",
+      "length": 174,
+      "sha256": "2DA524DBAD0FC99DFB2209B91464FE4B8F8BF989312733EE7D5B977947EF41CA"
+    },
+    {
+      "path": "tools/manual-model-tests/android/content/SharedPreferences.java",
+      "length": 190,
+      "sha256": "D53814AE5657DABC321390763919AD72FE0A66EA93E594F18FCD37FBEA83DA61"
+    },
+    {
+      "path": "tools/manual-reader-tests/android/graphics/Bitmap.java",
+      "length": 588,
+      "sha256": "95CFB6DEF70BC3712FCCE5289DCE940012688B3DCCDB56A6764FDC682CB6135E"
+    },
+    {
+      "path": "tools/manual-reader-tests/android/graphics/BitmapFactory.java",
+      "length": 1484,
+      "sha256": "5548B803D1ED3AA9163977A86610C33E13E148D378BBC6024D95CB63B56C7DEA"
+    },
+    {
+      "path": "tools/manual-reader-tests/com/bird/watcher/ManualReaderCheck.java",
+      "length": 10768,
+      "sha256": "D3F55FBF6B7F32B30E83A9FE66794B847692D9FAB93905A051B12B8E53C76F61"
+    },
+    {
+      "path": "tools/manual-reader-tests/com/bird/watcher/Protocol.java",
+      "length": 1777,
+      "sha256": "379DF624460C45940713146FE1B59EEAEE9C6E8E73167916051EE4294A12B13F"
+    },
+    {
+      "path": "tools/manual-reader-tests/org/json/JSONException.java",
+      "length": 138,
+      "sha256": "DB4580C379427C1A8772E6CEE3E9FF60E5487939847AB403F1C7838AD39754BA"
+    },
+    {
+      "path": "tools/manual-reader-tests/org/json/JSONObject.java",
+      "length": 1191,
+      "sha256": "05FD20857FB65030624BB8B37E81DDDA2A41F194548471F50ED586D041A2A86C"
+    },
+    {
+      "path": "AndroidManifest.xml",
+      "length": 2095,
+      "sha256": "5B120E85DC16C2F532254B5D16BCEA42EAF08345F42C56E6F3C58F285E81A925"
+    },
+    {
+      "path": "AGENTS.md",
+      "length": 2295,
+      "sha256": "9508E9004E09495FAAA4524F4BB1EEF01146AD859FC2C76264CDBA8F66BD30B4"
+    }
+  ],
+  "retainedFiles": [
+    {
+      "path": ".gitignore",
+      "length": 66,
+      "sha256": "4D950563150F53620AE2512B176C0B45409FDE7770C37DFE4675ED6B84E88E0A",
+      "sourceArchiveSha256": "20BA0C6ABC1D024C83F72B577E42430E94589843A5B215B0DDBD46E7E9C3B6CB"
+    },
+    {
+      "path": "tools/Bootstrap.ps1",
+      "length": 3675,
+      "sha256": "93B5CEEA41CB094B309591003811BA8D01C30F23615F9C8C9DE30234FB5AB25B",
+      "sourceArchiveSha256": "20BA0C6ABC1D024C83F72B577E42430E94589843A5B215B0DDBD46E7E9C3B6CB"
+    }
+  ]
+}

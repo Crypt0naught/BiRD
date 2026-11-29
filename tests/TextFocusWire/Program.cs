@@ -1,0 +1,30 @@
+using System.Net;
+using System.Reflection;
+using System.Text.Json;
+using BetterRemoteDesktop;
+
+int checks = 0;
+void Check(bool value, string name) { if (!value) throw new Exception(name); checks++; Console.WriteLine("PASS " + name); }
+var host = new Host("", IPAddress.Loopback, true, false, false);
+var assembly = typeof(Host).Assembly;
+var sessionType = assembly.GetType("BetterRemoteDesktop.ControlLease+Session", true)!;
+object first = Activator.CreateInstance(sessionType, true)!, second = Activator.CreateInstance(sessionType, true)!;
+typeof(Host).GetField("DesktopTestSource", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(host, new Func<string>(() => "Default"));
+var handle = typeof(Host).GetMethod("Handle", BindingFlags.NonPublic | BindingFlags.Instance)!;
+JsonElement Poll(object session, bool enabled) => JsonSerializer.SerializeToElement(handle.Invoke(host, [new Request("control-state", TextFocus: enabled), session, null]), Wire.Json);
+var legacy = Poll(first, false);
+Check(!legacy.TryGetProperty("textFocus", out _) && legacy.GetProperty("granted").ValueKind == JsonValueKind.False, "legacy poll omits metadata and keeps ordinary control fields");
+Check(!JsonSerializer.Serialize(new Request("control-state"), Wire.Json).Contains("textFocus"), "old request serialization remains unchanged");
+var initial = Poll(first, true).GetProperty("textFocus");
+Check(initial.GetProperty("version").GetInt32() == 1 && !initial.GetProperty("caretValid").GetBoolean(), "opt-in poll returns versioned explicit unavailable state on synthetic host");
+Check(initial.GetProperty("caret").ValueKind == JsonValueKind.Null && initial.GetProperty("validForMs").GetInt32() == 0, "unavailable reply has no stale coordinates or freshness promise");
+Check(!initial.GetProperty("verifiedEditableCaret").GetBoolean(), "unavailable reply cannot claim a verified editable caret");
+string scope = initial.GetProperty("session").GetString()!;
+Check(scope.Length == 32 && !scope.Contains("0x"), "metadata scope is opaque rather than a window handle");
+Check(Poll(first, true).GetProperty("textFocus").GetProperty("sequence").GetInt64() > initial.GetProperty("sequence").GetInt64(), "replies advance their connection-local ordering fence");
+Check(Poll(second, true).GetProperty("textFocus").GetProperty("session").GetString() != scope, "distinct authenticated sessions never share metadata identity");
+typeof(Host).GetField("desktopGeneration", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(host, 3L);
+Check(Poll(first, true).GetProperty("textFocus").GetProperty("desktopGeneration").GetInt64() == 3, "desktop generation crosses existing control reply");
+Check(Poll(first, false).GetProperty("granted").ValueKind == JsonValueKind.False, "focus observation never claims controller ownership");
+Check(typeof(Host).GetField("sharedVideo", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(host) is null, "focus metadata never starts video or capture");
+Console.WriteLine($"Text focus wire checks passed: {checks}. Production handler/JSON with synthetic host; no desktop, UI, network or accounts.");

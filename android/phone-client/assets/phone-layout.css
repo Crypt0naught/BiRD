@@ -1,0 +1,62 @@
+/* Shared phone density. Keep safe areas and touch targets independent of text size. */
+@media(max-width:640px){
+ .portrait,.modal,.chat{font-size:15px;line-height:1.4}
+ .portrait{padding:calc(8px + var(--safe-top)) calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left))}
+ .portrait-head{min-height:53px;padding:0 0 8px}
+ .portrait-head h2{line-height:1.2;overflow-wrap:anywhere}
+ .portrait-body{padding-top:8px}
+ .portrait .primary,.portrait .secondary,.modal .primary,.modal .secondary,.chat .secondary{min-height:44px}
+ .card,.management-body .card{padding:11px;gap:12px;margin-top:10px}
+ .detail-grid,.settings .detail-grid,.bird-details .detail-grid{grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:8px 10px;font-size:14px}
+ .detail-grid>span{min-width:0;overflow-wrap:anywhere}
+ .app-menu-toggle{width:44px;height:44px}
+ .app-menu-toggle img{width:34px;height:34px}
+ .app-menu{top:calc(100% + 4px)}
+ .app-menu button{min-height:44px;padding:0 12px}
+ .workspace-shortcuts{margin:0 0 6px}
+ .parity-body>.bird-eye{padding:4px 0}
+ .portrait .bird-eye>input,.portrait .bird-list{margin-left:0;margin-right:0}
+ .portrait .bird-eye>input{width:100%;font-size:15px}
+ .portrait .bird-name{font-size:15px}
+ .portrait .bird-eye .bird-machine{min-height:52px}
+ .portrait .bird-recent>summary{padding:8px 7px}
+ .management-launch,.management-tabs,.management-message,.management-body{padding-left:0;padding-right:0}
+ .management-launch,.management-tabs{padding-bottom:8px}
+ .management-body{padding-bottom:0}
+ .management-body .card{margin-bottom:10px}
+ .management-actions{gap:8px;margin-top:8px}
+ .management-filter{margin-bottom:10px}
+ .management-user{padding:8px 0;gap:8px}
+ .management-user>div{min-width:0;overflow-wrap:anywhere}
+ .management-add{margin-top:10px}
+ .portrait.login{padding:calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));gap:20px}
+ .brand{gap:6px}
+ .brand img{width:64px;height:64px}
+ .form{gap:12px}
+ .field{font-size:14px;gap:5px}
+ .form input{padding:10px;min-height:44px}
+ .modal-shade{padding:calc(8px + var(--safe-top)) calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left))}
+ .modal{padding:11px;gap:10px;min-width:0;overflow-wrap:anywhere}
+ .modal .row>h3{min-width:0;overflow-wrap:anywhere}
+ .modal summary{min-height:44px}
+ .viewer-details{gap:10px}
+ .chat-head{padding-left:calc(8px + var(--safe-left));padding-right:calc(8px + var(--safe-right))}
+ .chat-body{padding:10px 12px;gap:10px;overflow-wrap:anywhere}
+
+ /* Feeds share the shell; only their tabs, scroller and message cards differ. */
+ .workspace-feed .workspace-tabs,.workspace-feed .workspace-tabs .tab-slot{height:44px;min-height:44px}
+ .workspace-feed .workspace-tabs .tab-slot{width:max-content;min-width:128px;max-width:180px}
+ .workspace-feed .tabs .tab{height:44px;padding:0 48px 0 12px}
+ .workspace-feed .tab-close{width:44px;height:44px;padding:8px}
+ .workspace-feed .tab-close svg{width:24px;height:24px}
+ .workspace-feed .workspace-status{margin:6px 2px;line-height:1.35}
+ .workspace-feed .workspace-items{padding:4px 0 8px}
+ .workspace-feed .workspace-card{padding:11px 11px 4px;margin-bottom:10px}
+ .workspace-feed .workspace-card h3{font-size:15px;line-height:1.35}
+ .workspace-feed .workspace-text{font-size:15px;line-height:1.4;margin:8px 0;max-height:280px}
+ .workspace-feed .workspace-card .small{margin:8px 0 4px}
+ .workspace-feed .workspace-card summary{font-size:14px;padding:8px 0}
+ .workspace-feed .workspace-card pre{font-size:15px;line-height:1.4}
+ .workspace-feed .workspace-reply{display:block;min-width:44px;font-size:15px;text-align:left;padding:0}
+ .workspace-feed .workspace-compose{padding:8px 4px}
+}

@@ -1,0 +1,72 @@
+Bird's Eye TV source candidate (version 0.1.4, versionCode 5)
+
+Uses the canonical BirdEyeDesign/BirdEyeRows/BirdEyeNative assets. TV-only
+tv-catalog.js supplies catalog mounting, read-only per-row viewer details,
+52-pixel remote targets, independent Eye focus and Back restoration. Normal
+machine selection still opens a view-only connection. The existing connected
+nine-button UI, 1/4/9 layouts, persistent per-tab audio and autohide are retained.
+The shared ordering, labels, colors and symbols use a responsive TV sizing
+variant with remote targets; phone and TV geometry is not pixel-identical.
+
+BirdEyeProjection accepts only actual authorized Nest inventory/profile and
+authenticated Host status/control-state observations. SystemClock elapsed
+receipt time and a monotonic revision distinguish actual replies from cached
+UI/video publications. Missing viewers remain unknown; explicit [] means zero.
+Regular saved profiles do not imply availability. A successful own Host status
+may establish availability until its wire disconnects; an explicit inventory
+online/offline Boolean remains authoritative. Version/build/check-in values
+come from replies. A selected direct route does not establish verified LAN.
+Projection epochs reject pre-logout replies. Host observations additionally
+require the same authorized session, current wire and connection epoch.
+Every actual catalog replaces its own presence observation, prunes removed
+IDs and invalidates each removed row's incarnation. A reply captured before
+removal cannot repopulate the same ID after reappearance. Fresh wire receipts
+are retained only for still-present, still-authorized current sessions.
+Catalog selects the newest actual eligible receipt, excluding a disconnected
+wire. If a newer catalog omits telemetry, an authorized fresh wire observation
+may become visible again with its original receipt and age. Both selected and
+wire-only revisions carry their wire:N/catalog:N source.
+Host RPC context validation occurs under the identity lock before each send
+and after each reply; network IO runs outside that lock. Catalog event posting
+and selection activation are serialized with logout. Latest selection tickets
+also protect repeated selection of the same machine and delayed completion.
+Existing connection requests carry a local requestId echoed in opened events.
+The web UI rejects deliveries superseded by a later request, and only dismisses
+the chooser when the request's navigation context still matches. A newly opened
+catalog/inspector/Nest menu and background audio survive delayed acceptance.
+Native UI-post delivery also rejects older selection generations for opened
+and layout events before changing slots or delivering JavaScript. The accepted
+opened payload includes native tab order so a superseded earlier connection
+still occupies its legitimate tile without shifting another desktop's label.
+
+Connected-stage viewers and badges use separately sanitized wirePresence,
+wirePresenceRevision and wirePresenceAgeMs from the real session receipt.
+Their freshness is independent of Nest inventory.online: a healthy Direct
+session remains inspectable while its catalog row is reported offline. Catalog
+rows still honor that explicit offline observation. Stage receipts expire
+without renewal on video/cached publications, clear on removal/disconnect, and
+use one adapter over all sessions so another tab's receipt is not discarded.
+Both Eye contexts show reported viewer versions or an explicit Not reported.
+
+Local verification (no device/host contact):
+  tools/Check-BirdsEye-Projection.ps1 -- actual production projection, typed
+    test-only JSON objects, 30 fixtures; no protocol parser is simulated.
+    Also executes 9 production ConnectionOwnership helper cases with deferred
+    callback ordering (A/B, same target, logout, context identity/session/wire).
+    These are pure production-helper behavior, not Android concurrency tests.
+  node tools/Check-BirdsEye-Parity.cjs -- actual app.html and shared renderer,
+    16 checks with synthetic public machines, controlled monotonic clock,
+    selected-row inspection/focus/scroll, unknown/zero, expiry, mounted theme
+    switch, offline catalog with fresh Direct stage, and removal/reappearance.
+  node tools/Check-TV.cjs -- 20 existing view-only/layout/audio/update checks.
+  node tools/Check-TV-Idle.cjs -- 13 existing remote/autohide checks.
+  node tools/Check-BirdsEye-Session-Guards.cjs -- 12 explicitly static source
+    contracts for identity acquisition, late activation, RPC entry/reply gates,
+    stale-error suppression and state/catalog publication versus logout.
+    These supplement epoch fixtures and are not a runtime concurrency test.
+  Full Java source compilation against the existing Android SDK also passes.
+
+Separate public synthetic list screenshots and JSON proof are saved under
+test-results/birdseye-parity/. No APK was signed or installed, no release or
+manifest version changed, and no devices or live hosts were contacted.
+On-device rendering and remote acceptance remain a separate integration step.

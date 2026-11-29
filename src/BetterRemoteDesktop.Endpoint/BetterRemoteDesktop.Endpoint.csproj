@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>brd-endpoint</AssemblyName>
+    <ApplicationIcon>Assets/Nest.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BetterRemoteDesktop/BetterRemoteDesktop.csproj" />
+    <EmbeddedResource Include="Assets/NestMark.png" LogicalName="NestMark.png" />
+    <EmbeddedResource Include="Assets/Nest.ico" LogicalName="Nest.ico" />
+    <EmbeddedResource Include="Push-LanHost.ps1" LogicalName="BiRD.PushLanHost.ps1" />
+    <EmbeddedResource Include="CodexGuide.txt" LogicalName="BiRD.CodexGuide.txt" />
+    <EmbeddedResource Include="CodexAuditGuide.txt" LogicalName="BiRD.CodexAuditGuide.txt" />
+    <EmbeddedResource Include="WebViewer/index.html" LogicalName="BiRD.WebViewer.index.html" />
+    <EmbeddedResource Include="WebViewer/app.js" LogicalName="BiRD.WebViewer.app.js" />
+    <EmbeddedResource Include="WebViewer/app.css" LogicalName="BiRD.WebViewer.app.css" />
+    <EmbeddedResource Include="../../ui/birdseye-row.js" LogicalName="BiRD.WebViewer.birdseye-row.js" />
+    <EmbeddedResource Include="../../ui/birdseye-row.css" LogicalName="BiRD.WebViewer.birdseye-row.css" />
+    <EmbeddedResource Include="../../ui/birdseye.json" LogicalName="BiRD.WebViewer.birdseye.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,108 @@
+BiRD Watcher 0.1.44 — Android phone development preview
+
+Build
+Package com.bird.watcher, versionCode45, Android10/API29 minimum, target35.
+Run tools/Bootstrap.ps1 if the toolchain is missing. Then run tools/Build.ps1
+with -ToolchainFile ./.tools/paths.json and -SigningKey pointing to an explicitly
+selected external keystore. SDKs, keys, account data and captures are excluded.
+An update requires the existing release signer; a new key cannot replace it.
+Output: build/BiRD-Watcher-0.1.44-debug.apk. SOURCE-PROVENANCE.json records the
+historical 0.1.10 source import and APK; later source checkpoints evolve it.
+Bootstrap and ignore rules are
+retained from the earlier verified public snapshot; this document is updated
+for the canonical checkpoint. Operational device helpers are not shipped.
+
+Manual text preview
+The shared FWZ implementation requires a host advertising typingSharedFocus:1.
+The phone's ordinary desktop click
+places the clicked point 50 desktop pixels inside the preview's left edge,
+before zoom is applied. The region clamps to the desktop boundary when needed;
+an extremely narrow capture caps the inset to keep the clicked point visible.
+The joystick sits inside the left side, text occupies the middle, and stacked
+plus/minus buttons sit on the right. The preview is taller than a key row.
+Dragging pans the cached reference locally. Releasing commits one new region;
+cancel commits none, and a center tap commits once. Plus/minus magnifies locally
+without another snapshot or stream restart. Zoom saves immediately per signed-in
+connection, survives keyboard reopening and app restart, and retains the last
+value after another desktop click. A first connection uses the standard zoom.
+The keyboard keeps the ordinary shared H.264 video subscription and decoder.
+Its committed text rectangle becomes the host's shared FWZ focus, so other
+viewers receive the same encoded frames. The text strip draws that same decoded
+frame, excluding encoder padding through the original desktop coordinates.
+The first focused keyframe uses the existing FWZ high-quality capture path.
+There is no additional preview video, capture loop, automatic tracking or OCR.
+Changing shared focus requires the phone's normal explicit controller lease.
+Dismissal restores prior FWZ; lease loss and disconnection clear host ownership.
+Each keyboard opening has a unique focus ID so delayed work cannot clear a newer
+opening. Older hosts retain the ordinary video and legacy keyboard text display
+and show that shared text focus needs a host upgrade; no separate video fallback
+is opened.
+
+Input and privacy
+Only the normal explicit phone control lease permits remote input. Control loss
+discards queued input; uncertain input is not replayed. Opening the preview,
+zooming and panning do not acquire control. The normal phone viewer identity is
+unchanged. Automated phone UI testing requires the actual chat's separate active
+observer badge per AGENTS.md. Private screenshots and credentials stay private.
+
+Verification
+The shared-FWZ source changes are not part of the accepted 0.1.12 APK. They
+require a newly versioned client and host build, then physical acceptance.
+Check-Shared-Typing-Focus.ps1 executes the production command/frame custody
+policy with reordered close, reopen, pan and control transitions. The wiring
+check supplements it with source contracts, not an Android thread simulation.
+The HTML preview checks exercise local controls and accept shared H.264 metadata.
+
+Historical separate-preview verification:
+The source candidate passed123 local checks, including31 geometry/preferences,
+19 PNG-reader,14 preview-UI and the existing keyboard/viewport/touchpad/overlay
+checks. Java fixtures use stub Android interfaces; device acceptance separately
+verified real Android BitmapFactory decoding, readable text, click anchoring,
+local-only zoom, release/cancel commits and process-restart preference retention.
+One signed replacement install retained app data and Nest sign-in. Cleanup
+restored the prior zoom and normal desktop, closed the keyboard, released phone
+control and removed the test's own active observer badge. These results cover
+one paired Samsung phone and Host1.0.27; bandwidth savings were not measured.
+
+Follow-up snap adjustment: the 50-desktop-pixel inset passed35 model/preference
+checks and14 preview UI checks locally. Version0.1.11 with that offset was
+installed and its APK read back; the earlier live acceptance predates the inset.
+
+Version0.1.12 limits joystick motion to half a preview height per second at full
+deflection (12 times slower), scaled to the current zoom. Smaller deflections
+remain slower and holding never accelerates. All16 preview UI checks pass,
+including speed at three zoom levels, diagonal limits, pause protection and
+unchanged release/cancel behavior. This is local UI verification, not a live
+remote typing test. The signed preview was installed on one paired Samsung and
+read back with the matching signer. The user accepted the slower panning and
+version0.1.12 was published through Nest. Version0.1.14 includes the physically accepted shared-FWZ path and Host-update settings.
+Live Host version/update checks passed on one paired Samsung without starting video or changing control.
+
+Run tools/Check-Manual-Model.ps1 and tools/Check-Manual-Reader.ps1 with the same
+explicit -ToolchainFile. The .cjs checks require Playwright and Edge; set
+BIRD_PLAYWRIGHT_MODULE when using another local Playwright installation.
+
+Version0.1.15 adds an explicit Host update action directly in machine settings.
+It uses a temporary verified viewer connection and the normal control request;
+other controllers must approve handoff. No desktop video is opened. Cancel,
+navigation away, backgrounding and sign-out close that temporary connection.
+Long machine IDs and build hashes wrap within aligned phone-width cards.
+Production maintenance policy fixtures and actual HTML layout checks pass;
+this version has not yet received physical phone acceptance.
+
+Version0.1.16 applies the aligned layout to Machine details and Connection route.
+Host version shows the release number; the separate build identifier expands
+without overflowing. Last check-in shows a local date and time with timezone.
+Route buttons share the available width, and dialogs scroll on short screens.
+Actual HTML checks cover both dialogs at 320-768px, including short landscape.
+No physical phone test was performed for this formatting release.
+
+Version0.1.17 reconnects an interrupted visible desktop/chat connection through
+one bounded recovery loop, retaining its tab. It refreshes Nest authorization
+and the approved profile, leaves control released and discards stale input.
+Close, background, navigation, sign-out and machine removal fence late work.
+Host access and identity rejection stop recovery; no password login is retried.
+Recovery makes at most eight attempts, starting within a two-minute budget.
+Existing transport timeouts bound an in-flight attempt. Missing exception
+messages have a useful fallback. Sixteen production-loop fixtures execute with
+real loopback TCP and synthetic lifecycle; physical sign-out acceptance pending.

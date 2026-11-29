@@ -1,0 +1,37 @@
+[Unit]
+Description=BiRD Headless WebSocket Relay Sidecar for CRS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bird-relay
+Group=itapp
+WorkingDirectory=/var/lib/bird-relay
+ExecStart=/opt/bird-relay/bird-relay \
+  --listen 0.0.0.0 \
+  --port 47991 \
+  --control-port 47992 \
+  --state-file /var/lib/bird-relay/hosts.json \
+  --control-key-file /etc/itapp/bird-relay.key \
+  --trusted-proxy 172.21.1.1 \
+  --max-connections 512
+Restart=always
+RestartSec=3
+LimitNOFILE=8192
+MemoryMax=512M
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+ReadWritePaths=/var/lib/bird-relay
+ReadOnlyPaths=/etc/itapp/bird-relay.key
+
+[Install]
+WantedBy=multi-user.target

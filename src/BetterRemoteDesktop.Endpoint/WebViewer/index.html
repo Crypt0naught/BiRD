@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiRD Web Viewer</title>
+  <link rel="stylesheet" href="/relay/web/birdseye-row.css">
+  <link rel="stylesheet" href="/relay/web/app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">BiRD</span>
+        <div>
+          <h1>Web Viewer</h1>
+          <p class="subtitle">Cross-platform interactive Nest session</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="user-pill" class="pill" hidden></span>
+        <button id="btn-logout" type="button" class="btn btn-secondary" hidden>Sign Out</button>
+      </div>
+    </header>
+
+    <div id="privacy-banner" class="notice-banner" role="note">
+      <strong>Nest Gateway Stream:</strong> Web Viewer decodes H.264 / AAC-LC in volatile server RAM with zero disk capture. Use the native Windows or Android app for direct End-to-End TLS encryption.
+    </div>
+
+    <main id="view-login" class="panel login-panel">
+      <h2>Sign in to BiRD Nest</h2>
+      <p id="login-hint" class="muted">Authenticate with your Nest account to open an interactive browser session.</p>
+      <form id="login-form" class="stack">
+        <label class="field">
+          <span>Username</span>
+          <input id="input-username" type="text" autocomplete="username" required maxlength="32">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="input-password" type="password" autocomplete="current-password" required maxlength="128">
+        </label>
+        <label id="mfa-field" class="field" hidden>
+          <span>Authenticator TOTP or Recovery Code</span>
+          <input id="input-totp" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="32" placeholder="6-digit code or XXXX-XXXX">
+        </label>
+        <div id="login-error" class="error-box" role="alert" hidden></div>
+        <div class="row-actions">
+          <button id="btn-login" type="submit" class="btn btn-primary">Sign In</button>
+          <button id="btn-sso" type="button" class="btn btn-secondary" hidden>Sign in with SSO</button>
+        </div>
+      </form>
+      <div id="oidc-status" class="muted status-line" hidden></div>
+    </main>
+
+    <main id="view-dashboard" class="panel" hidden>
+      <div class="dashboard-header">
+        <div>
+          <h2>Available Machines</h2>
+          <p id="dashboard-subtitle" class="muted">Select an online machine to start an interactive Web Viewer session.</p>
+        </div>
+        <div class="row-actions">
+          <label class="inline-option">
+            <span>Quality</span>
+            <select id="select-width">
+              <option value="1280" selected>720p (1280px)</option>
+              <option value="1920">1080p (1920px)</option>
+              <option value="960">Compact (960px)</option>
+            </select>
+          </label>
+          <label class="inline-option">
+            <input id="check-audio" type="checkbox">
+            <span>Host Audio</span>
+          </label>
+          <button id="btn-refresh" type="button" class="btn btn-secondary">Refresh</button>
+        </div>
+      </div>
+      <div id="dashboard-error" class="error-box" role="alert" hidden></div>
+      <div id="birdseye-host" class="birdseye-host"></div>
+    </main>
+
+    <main id="view-session" class="session-shell" hidden>
+      <div class="session-toolbar">
+        <div class="session-meta">
+          <strong id="session-host-name">Connecting…</strong>
+          <span id="session-codec-badge" class="pill">--</span>
+          <span id="session-sync-badge" class="pill">Sync: 400 ms</span>
+          <span id="session-latency-badge" class="pill">RTT: --</span>
+        </div>
+        <div class="session-controls">
+          <button id="btn-control" type="button" class="btn btn-secondary">Claim Control</button>
+          <button id="btn-audio-toggle" type="button" class="btn btn-secondary">Audio: Off</button>
+          <button id="btn-codec-toggle" type="button" class="btn btn-secondary">Mode: Auto</button>
+          <button id="btn-cad" type="button" class="btn btn-secondary">Ctrl+Alt+Del</button>
+          <button id="btn-fullscreen" type="button" class="btn btn-secondary">Fullscreen</button>
+          <button id="btn-disconnect" type="button" class="btn btn-danger">Disconnect</button>
+        </div>
+      </div>
+      <div id="session-banner" class="error-box" role="alert" hidden></div>
+      <div id="stage-wrap" class="stage-wrap">
+        <canvas id="desktop-canvas" tabindex="0" aria-label="Remote desktop canvas"></canvas>
+      </div>
+      <form id="text-send-form" class="text-bar">
+        <input id="input-remote-text" type="text" maxlength="512" placeholder="Type text to send cleanly to the remote machine (mobile / IME friendly)…">
+        <button type="submit" class="btn btn-secondary">Send Text</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/relay/web/birdseye-row.js" defer></script>
+  <script src="/relay/web/app.js" defer></script>
+</body>
+</html>

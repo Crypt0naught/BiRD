@@ -1,0 +1,15 @@
+The Android TV installer uses these libraries on the phone:
+
+LibADB Android 3.1.1, copyright 2021 Muntashir Al-Islam and contributors.
+Apache-2.0, with BSD-3-Clause and MIT portions as marked in the source.
+Source: https://github.com/MuntashirAkon/libadb-android/tree/3.1.1
+
+Built-in SPAKE2 over Edwards25519 (spake25519 protocol compatibility):
+Clean-room pure-Java implementation included in BiRD under the MIT License
+(replacing external LGPL-3.0 native SPAKE2 bindings).
+
+Conscrypt 2.5.3, copyright the Conscrypt authors. Apache-2.0.
+Source: https://github.com/google/conscrypt/tree/2.5.3
+
+Bouncy Castle Java 1.81, copyright the Legion of the Bouncy Castle Inc. MIT.
+Source: https://github.com/bcgit/bc-java/tree/r1rv81

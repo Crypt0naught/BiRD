@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Local builds and test runs include self-tests by default; production publish passes -p:IncludeSelfTests=false. -->
+    <IncludeSelfTests Condition="'$(IncludeSelfTests)' == ''">true</IncludeSelfTests>
+    <DefineConstants Condition="'$(IncludeSelfTests)' == 'true'">$(DefineConstants);INCLUDE_SELF_TESTS</DefineConstants>
+  </PropertyGroup>
+</Project>

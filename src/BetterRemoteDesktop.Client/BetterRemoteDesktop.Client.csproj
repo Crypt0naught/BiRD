@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>../BetterRemoteDesktop/app.manifest</ApplicationManifest>
+    <AssemblyName>brd-client</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../BetterRemoteDesktop.Endpoint/Assets/NestMark.png" LogicalName="NestMark.png" />
+    <ProjectReference Include="../BetterRemoteDesktop/BetterRemoteDesktop.csproj" />
+  </ItemGroup>
+</Project>

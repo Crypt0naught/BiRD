@@ -1,0 +1,5 @@
+df767989bc8ae8c2a53a67a980e00a9eddf805bf3135e87bf64b17dce252611d  BiRD-Setup-1.0.10-win-x64.exe
+ea779f4fe3e90307edb2d50a9e5ed411cc175dd698338e5f43ce411ddf7eda37  BiRD-ClientSetup-1.0.10-win-x64.exe
+a595edc04dc7f6198583daef16d247411914b304a2947f2c637d06517aab439c  BiRD-HostOnly-1.0.10-win-x64.exe
+9ed2dd30c2a4cf23f03de3aefaade0952f6b5302b6a2641e09ba17f2ff97d351  BiRD-Developer-1.0.10-win-x64.zip
+79b2bb2d641ff70f929ef4742e5d2371b84936f219e60afbc2fd68bb2dfd770f  brd-client.exe

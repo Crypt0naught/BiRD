@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>BiRD-Setup</AssemblyName>
+    <ApplicationIcon>../BetterRemoteDesktop/Assets/BiRD.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../Read-BRDHostDiagnostics.ps1" LogicalName="BiRD.HostDiagnostics.ps1" />
+    <Compile Include="../BetterRemoteDesktop/DeploymentEnvelope.cs" Link="DeploymentEnvelope.cs" />
+    <Compile Include="../BetterRemoteDesktop/ExecutableOverlay.cs" Link="ExecutableOverlay.cs" />
+    <Compile Include="../BetterRemoteDesktop/PublicHostBootstrap.cs" Link="PublicHostBootstrap.cs" />
+    <Compile Include="../BetterRemoteDesktop/MediaHubHardwareProbe.cs" Link="MediaHubHardwareProbe.cs" />
+    <EmbeddedResource Include="$(SuitePayload)" LogicalName="BiRD.Suite.zip" Condition="'$(SuitePayload)' != ''" />
+    <EmbeddedResource Include="$(ClientSetupPayload)" LogicalName="BiRD.ClientSetup.zip" Condition="'$(ClientSetupPayload)' != ''" />
+    <EmbeddedResource Include="$(NestSetupPayload)" LogicalName="BiRD.NestSetup.zip" Condition="'$(NestSetupPayload)' != ''" />
+    <EmbeddedResource Include="$(HostOnlyPayload)" LogicalName="BiRD.HostOnly.zip" Condition="'$(HostOnlyPayload)' != ''" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(HostOnlyPayload)' != ''">
+    <OutputType>Exe</OutputType>
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+    <AssemblyName>BiRD-HostOnly</AssemblyName>
+  </PropertyGroup>
+</Project>

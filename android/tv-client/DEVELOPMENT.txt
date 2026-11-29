@@ -1,0 +1,100 @@
+BiRD Watcher TV 0.1.2 — Android TV monitoring preview
+
+Scope
+Separate package com.bird.watcher.tv, independent of the Android phone app.
+Landscape and full-screen viewing only. Minimum Android 10 / API 29.
+Nine connected-view buttons: close, viewers, speedometer, audio, +, previous,
+layout, next, Nest. No selectable desktop tiles, chat, remote input, clipboard,
+screenshots, control requests, Ctrl+Alt+Del or focused-window-zoom actions.
+The native transport enforces an operation allowlist independently of the UI.
+
+Layout
+The center bottom button cycles 1, 4 and 9 machines. Arrows change the selected
+connection and advance to the next group when necessary. Each complete incoming
+picture is fitted inside its tile, with black letterboxing where needed.
+Each tile has a transparent top-left name/badge label. White labels become green
+for the selected machine. Codex presence is display-only and expires when stale.
+Viewer count, speedometer and audio refer to the selected machine.
+Speedometer reports the actual video socket's Direct/Cloud route separately
+from the input connection. It shows Connecting until that video socket opens.
+The X immediately left of the viewers eye closes that selected connection and
+its audio. The nearest remaining tab becomes selected; other tabs remain open.
+
+Updates
+Nest > About > Check for updates checks the signed-in Nest's TV-specific feed:
+/download/android-tv/manifest.json. An available newer version exposes an
+Update button. Android may first ask to allow this app to install updates,
+then presents its normal installation confirmation. Sign-in data is retained.
+Downloads require HTTPS, the TV package, an immutable same-Nest SHA-256 URL,
+the advertised length/hash and the currently installed TV signing certificate.
+Phone APKs are never used. A Nest without the TV feed displays an unavailable
+message. The first upgrade from 0.1.0 must use the Nest Android installer or ADB;
+0.1.0 does not contain this About updater.
+
+Audio
+Audio starts off. Enable it per machine; it continues across tab and layout
+changes until disabled or the connection is closed. Multiple tabs can play
+audio simultaneously. All media stop when the activity leaves the foreground.
+The TV's normal volume controls adjust output. Audio focus is respected.
+
+Build
+Run tools/Bootstrap.ps1 if an SDK/JDK is not available. tools/Build.ps1 can reuse
+the sibling phone project's verified toolchain. Output:
+build/BiRD-Watcher-TV-0.1.2-sideload.apk
+The APK is signed with an app-specific local development key and has debugging
+disabled. Signing keys and account data are excluded from the APK and releases.
+
+Install
+Use Nest's Android installation dialog. Select Wi-Fi pairing, pair and connect
+the TV, then choose Install TV client. The Nest must include this TV version.
+The script tools/Install-TV.ps1 is an alternative for direct ADB installation.
+Wi-Fi pairing instructions: https://developer.android.com/tools/adb#wireless
+
+Verification
+tools/Check-TV.cjs tests the actual HTML in headless Edge with a stub bridge.
+tools/ViewPolicyCheck.java checks operation restrictions and grid boundaries.
+tools/UpdatePolicyCheck.java checks TV update addresses and download integrity.
+tools/Check-Diagnostics.cjs <toolchain paths.json> checks the fixed diagnostic
+schema, classification, close codes, nonce validation and bounded memory ring.
+tools/Mockup-TV.cjs composes synthetic desktops behind the real TV overlay.
+design/nine-machines-mockup.png is a mockup, not a nine-stream device test.
+Build/signature checks and automated UI/native policy checks pass. The user
+installed the earlier TV preview through Nest. The 0.1.2 close/update actions,
+physical remote navigation and nine-decoder capacity still need device checks.
+Individual tiles retry interrupted streams and show their errors.
+
+Implementation notes
+Video uses MediaCodec directly to GPU surfaces. Each visible tile owns one
+decoder; off-page decoders stop. Requests use smaller resolutions in grids.
+The host shares its encoder profile among its viewers, so an active controller
+can determine the incoming resolution, selected monitor and focused encoding.
+The TV app never changes the host's focused-window mode. Truly independent
+full-desktop capture while another viewer enables host FWZ needs host support.
+The preview receives live PCM audio without a shared audio/video presentation
+clock; tight lip-sync has not been verified.
+
+Video diagnostics (0.1.2)
+BiRDVideo logs only fixed phase/route/failure enums and numeric stream state,
+codec error/recoverability flags, bounded packet/elapsed counters, and an
+optional validated 32-hex public diagnosticId from that media socket's auth
+hello. This ID is fresh per host TCP channel and grants no access. It is never
+the viewer linkage token, machine/account ID, certificate pin or endpoint.
+WebSocket close codes are numeric; arbitrary close reason strings are discarded.
+Inner TLS close, outer transport EOF, normal EOF, timeout, socket error,
+decoder stall and codec error have separate categories. No raw exception text
+or stack is logged. Expected local stops are labeled STOP. Format records are
+limited to one per second; each stream logs connection/failure/end once.
+The app retains only the latest 32 records in memory. No new UI tool, remote
+input, clipboard, screenshot, chat or diagnostic export capability was added.
+
+Reproducible checkout build
+tools/Build.ps1 accepts -ToolchainFile with a verified SDK paths.json and
+-SigningKey with the existing TV keystore. Reuse the original TV signer for
+updates. Never copy the private signing key into this source tree or a release.
+
+For a Nest-distributed APK, pass -CastRelay with the public wss:// relay URL.
+This lets a fresh signed-out Perch check that Nest for invitations when the
+phone can discover the TV but the local invitation socket is unreachable.
+A signed-in or previously linked Perch also checks its known Nest. The TV
+remembers the phone's approved Nest session after a successful cast. Link a
+phone > Forget remembered phone removes that approval.

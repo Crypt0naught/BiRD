@@ -1,0 +1,86 @@
+diff --git a/src/BetterRemoteDesktop.Client/NestAdminSidebar.cs b/src/BetterRemoteDesktop.Client/NestAdminSidebar.cs
+index df8984d..d645103 100644
+--- a/src/BetterRemoteDesktop.Client/NestAdminSidebar.cs
++++ b/src/BetterRemoteDesktop.Client/NestAdminSidebar.cs
+@@ -14,6 +14,7 @@ internal sealed class NestAdminSidebar : UserControl
+     private readonly Func<NestAdminMachine, Task> connect, chat;
+     private NestAdminMachine[] inventory = [];
+     private bool polling, opening;
++    private int hoveredRow = -1;
+ 
+     internal NestAdminSidebar(Func<CancellationToken, Task<NestAdminMachine[]>> read,
+         Func<NestAdminMachine, Task> connect, Func<NestAdminMachine, Task> chat)
+@@ -32,19 +33,36 @@ internal sealed class NestAdminSidebar : UserControl
+         machines.BackgroundColor = AppAppearance.Background;
+         machines.DefaultCellStyle = new DataGridViewCellStyle { BackColor = AppAppearance.Background, ForeColor = AppAppearance.Text,
+             SelectionBackColor = AppAppearance.Selection, SelectionForeColor = AppAppearance.SelectedText, Padding = new Padding(3), Font = Font };
+-        machines.RowTemplate.Height = 42;
++        machines.RowTemplate.Height = 50;
+         machines.Columns.Add(new DataGridViewTextBoxColumn { Name = "Online", Width = 28, AutoSizeMode = DataGridViewAutoSizeColumnMode.None });
+         machines.Columns.Add(new DataGridViewTextBoxColumn { Name = "Machine", FillWeight = 100 });
+         machines.Columns.Add(new DataGridViewTextBoxColumn { Name = "Viewers", Width = 38, AutoSizeMode = DataGridViewAutoSizeColumnMode.None });
+         machines.Columns.Add(new DataGridViewTextBoxColumn { Name = "Codex", Width = 68, AutoSizeMode = DataGridViewAutoSizeColumnMode.None });
++        machines.MouseMove += (_, e) => HoverRow(machines.HitTest(e.X, e.Y).RowIndex);
++        machines.MouseLeave += (_, _) => HoverRow(-1);
++        machines.RowPostPaint += (_, e) =>
++        {
++            using var line = new Pen(AppAppearance.Border, 1);
++            int right = machines.ClientSize.Width - 1;
++            e.Graphics.DrawLine(line, 0, e.RowBounds.Top + 1, right, e.RowBounds.Top + 1);
++            e.Graphics.DrawLine(line, 0, e.RowBounds.Bottom - 2, right, e.RowBounds.Bottom - 2);
++        };
+         machines.CellPainting += (_, e) =>
+         {
+             if (e.RowIndex < 0 || machines.Rows[e.RowIndex].Tag is not NestAdminMachine host) return;
+-            if (e.ColumnIndex is 0 or 2)
++            if (e.ColumnIndex >= 0)
+             {
+-                e.PaintBackground(e.ClipBounds, true);
++                bool hover = e.RowIndex == hoveredRow;
++                Color background = hover ? Color.FromArgb(55, 77, 103) : machines.Rows[e.RowIndex].Selected ? AppAppearance.Selection : AppAppearance.Background;
++                using var fill = new SolidBrush(background); e.Graphics!.FillRectangle(fill, e.CellBounds);
+                 if (e.ColumnIndex == 0) MachineStatusIndicator.Paint(e.Graphics!, e.CellBounds, host.Online);
+-                else ViewerCountIcon.Paint(e.Graphics!, e.CellBounds, host.Viewers?.Length, AppAppearance.Muted);
++                else if (e.ColumnIndex == 2) ViewerCountIcon.Paint(e.Graphics!, e.CellBounds, host.Viewers?.Length, AppAppearance.Muted);
++                else if (e.ColumnIndex == 3)
++                {
++                    if (host.Controller?.ClientKind == "codex")
++                        PaintCodexBadge(e.Graphics!, AppAppearance.Text, new Rectangle(e.CellBounds.Left + (e.CellBounds.Width - 26) / 2, e.CellBounds.Top + (e.CellBounds.Height - 26) / 2, 26, 26));
++                }
++                else e.PaintContent(e.ClipBounds);
+                 e.Handled = true;
+             }
+         };
+@@ -60,6 +78,32 @@ internal sealed class NestAdminSidebar : UserControl
+         timer.Start();
+     }
+ 
++    internal void HoverRow(int row)
++    {
++        if (hoveredRow == row) return;
++        int old = hoveredRow; hoveredRow = row;
++        if (old >= 0 && old < machines.Rows.Count) machines.InvalidateRow(old);
++        if (row >= 0 && row < machines.Rows.Count) machines.InvalidateRow(row);
++    }
++
++    // Same 24-unit badge geometry as ConnectionPicker.Toolbar.DrawCodex.
++    private static void PaintCodexBadge(Graphics graphics, Color color, Rectangle bounds)
++    {
++        var state = graphics.Save();
++        try
++        {
++            graphics.TranslateTransform(bounds.Left, bounds.Top);
++            graphics.ScaleTransform(bounds.Width / 24f, bounds.Height / 24f);
++            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
++            using var pen = new Pen(color, 1.8f) { StartCap = System.Drawing.Drawing2D.LineCap.Round,
++                EndCap = System.Drawing.Drawing2D.LineCap.Round, LineJoin = System.Drawing.Drawing2D.LineJoin.Round };
++            graphics.DrawRectangle(pen, 2, 3, 20, 18);
++            graphics.DrawLines(pen, [new PointF(6, 8), new(10, 12), new(6, 16)]);
++            graphics.DrawLine(pen, 13, 16, 18, 16);
++        }
++        finally { graphics.Restore(state); }
++    }
++
+     private async Task RefreshMachines()
+     {
+         if (polling || IsDisposed || !Visible) return;
